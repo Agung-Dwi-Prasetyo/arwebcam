@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FocusAR — AI Study Companion</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-container">
+    <!-- Header -->
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-dot"></span>
+        <h1>Focus<span>AR</span></h1>
+        <span class="badge">AI Study Companion</span>
+      </div>
+      <div class="topbar-actions">
+        <button id="muteBtn" class="btn-icon" title="Mute / Unmute Alarm">🔊 Alarm Aktif</button>
+        <button id="cameraBtn" class="btn-primary">Aktifkan Kamera</button>
+      </div>
+    </header>
+
+    <!-- Main Layout -->
+    <main class="main-grid">
+      <!-- Area Kamera & AR HUD -->
+      <section class="viewport-card" id="viewportCard">
+        <div class="video-wrapper">
+          <video id="webcam" autoplay playsinline muted></video>
+          <canvas id="arCanvas"></canvas>
+
+          <!-- Overlay Loading / Idle -->
+          <div id="overlayState" class="overlay-state">
+            <div class="spinner hidden" id="loadingSpinner"></div>
+            <p id="overlayText">Klik <strong>Aktifkan Kamera</strong> untuk memulai deteksi fokus AI.</p>
+          </div>
+
+          <!-- Status Pill HUD -->
+          <div class="hud-top">
+            <div id="statusPill" class="status-pill idle">
+              <span class="status-dot"></span>
+              <span id="statusLabel">STANDBY</span>
+            </div>
+            <div class="hud-metrics">
+              <span id="eyeMetric">Mata: --</span>
+              <span id="poseMetric">Fokus: --</span>
+            </div>
+          </div>
+
+          <!-- Banner Peringatan -->
+          <div id="alertBanner" class="alert-banner hidden">
+            <span id="alertIcon">⚠️</span>
+            <div>
+              <strong id="alertTitle">PERINGATAN</strong>
+              <p id="alertDesc">Kembali fokus ke materi belajar!</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Panel Kontrol & Statistik -->
+      <aside class="control-panel">
+        <!-- Countdown Timer -->
+        <div class="card timer-card">
+          <div class="card-header">
+            <h2>Focus Timer</h2>
+            <span id="timerStateBadge" class="mini-badge">SIAP</span>
+          </div>
+
+          <div class="timer-display" id="timerDisplay">25:00</div>
+
+          <div class="preset-group">
+            <button class="preset-btn" data-minutes="15">15m</button>
+            <button class="preset-btn active" data-minutes="25">25m</button>
+            <button class="preset-btn" data-minutes="45">45m</button>
+            <div class="custom-input">
+              <input type="number" id="customMinutes" min="1" max="180" placeholder="Custom" />
+              <button id="setCustomBtn">Set</button>
+            </div>
+          </div>
+
+          <div class="timer-controls">
+            <button id="startTimerBtn" class="btn-primary" disabled>Mulai Fokus</button>
+            <button id="pauseTimerBtn" class="btn-secondary" disabled>Pause</button>
+            <button id="resetTimerBtn" class="btn-ghost">Reset</button>
+          </div>
+
+          <p class="hint-text">
+            Timer otomatis <strong>pause</strong> saat kamu ketiduran, tidak fokus, atau main HP.
+          </p>
+        </div>
+
+        <!-- Statistik Sesi -->
+        <div class="card stats-card">
+          <h2>Statistik Sesi</h2>
+          <div class="stats-grid">
+            <div class="stat-box">
+              <span class="stat-label">Total Fokus</span>
+              <strong id="statFocusTime">00:00</strong>
+            </div>
+            <div class="stat-box">
+              <span class="stat-label">Gangguan</span>
+              <strong id="statDistractions">0</strong>
+            </div>
+            <div class="stat-box highlight">
+              <span class="stat-label">Focus Score</span>
+              <strong id="statScore">100%</strong>
+            </div>
+          </div>
+        </div>
+
+        <!-- Legend Deteksi -->
+        <div class="card rules-card">
+          <h2>Parameter Deteksi AI</h2>
+          <ul>
+            <li><span class="dot red"></span> <strong>Ketiduran:</strong> Mata tertutup &gt; 3 detik</li>
+            <li><span class="dot yellow"></span> <strong>Tidak Fokus:</strong> Menoleh / hilang &gt; 4 detik</li>
+            <li><span class="dot red"></span> <strong>Main HP:</strong> Objek ponsel terdeteksi kamera</li>
+          </ul>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
